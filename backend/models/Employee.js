@@ -1,5 +1,4 @@
-const mongoose = require("mongoose");
-
+import mongoose from "mongoose";
 const employeeSchema = new mongoose.Schema({
     name:{
         type:String,
@@ -17,4 +16,6 @@ const employeeSchema = new mongoose.Schema({
     }
 },{timestamps:true});
 
-module.exports = new mongoose.model("Employee",employeeSchema);
+const EmployeeModel = mongoose.model("Employee", employeeSchema);
+
+export default EmployeeModel;
