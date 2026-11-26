@@ -56,14 +56,16 @@ router.put("/:id",async(req,res)=>{
             req.body,
             {
                 new:true,
-                runValidators
+                runValidators:true
             }
         )
 
         res.status(201).json(updateUser)
 
     } catch (error) {
+        console.log("Error",error)
         res.status(400).json({message:error.message});
+
     }
 
 })
